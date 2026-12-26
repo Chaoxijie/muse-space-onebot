@@ -1,0 +1,15 @@
+{
+  "spec": "1",
+  "name": "OneBot机器人",
+  "version": "1.0.0",
+  "category": "开发者",
+  "tags": [
+    "OneBot",
+    "QQ机器人",
+    "控制面板"
+  ],
+  "summary": "OneBot QQ机器人控制面板，开关滑杆一处管",
+  "requiredApps": [],
+  "cover": "screenshots/01.png",
+  "sources": []
+}

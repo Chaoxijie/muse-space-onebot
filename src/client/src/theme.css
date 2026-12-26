@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+}
+
+:root {
+  color-scheme: light;
+  /* AstrBot WebUI 风格控制面：深色侧边栏 + 浅灰内容区 + 白卡片 */
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --surface-alt: #e8eefb;
+  --text: #1c2733;
+  --dim: #64748b;
+  --border: #dde4ee;
+  --accent: #4f7cff;
+  --accent-dark: #2f5fe0;
+  --on-accent: #ffffff;
+  --sidebar: #171c26;
+  --sidebar-surface: #212836;
+  --sidebar-text: #c7d0dd;
+  --sidebar-dim: #8494a9;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #10141c;
+    --surface: #1a2130;
+    --surface-alt: #232e42;
+    --text: #e6edf7;
+    --dim: #9db0c6;
+    --border: #2c3a52;
+    --accent: #6b93ff;
+    --accent-dark: #a8c2ff;
+    --on-accent: #0d1524;
+    --sidebar: #0d1119;
+    --sidebar-surface: #171e2b;
+    --sidebar-text: #c7d0dd;
+    --sidebar-dim: #7c8da3;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+  }
+}
+
+body {
+  font-family:
+    system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 在线圆点：只动 transform/opacity（合成层），不动画 box-shadow，
+   避免整页滚动时每帧重绘导致发涩。 */
+.online-dot { position: relative; }
+.online-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(79, 124, 255, 0.55);
+  animation: pulse-dot 2s ease-out infinite;
+}
+@keyframes pulse-dot {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .online-dot::after { animation: none; opacity: 0; }
+}
+
+/* 长页面按需渲染：屏外卡片/区块跳过布局与绘制，滑动更顺。 */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
+}
+.cv-auto-lg {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+@layer base {
+  button,
+  [role="button"],
+  select,
+  summary,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}

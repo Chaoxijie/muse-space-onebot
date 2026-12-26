@@ -1,0 +1,8 @@
+{
+  "description": "OneBot QQ机器人控制面板：群管理、幽灵接话骰子、欢迎退群、冷场话题、插件、Key/模型、记忆、反馈、日志、统计、技能，开关滑杆可保存。",
+  "entry": "client/dist/index.html",
+  "name": "OneBot机器人",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "onebot-robot"
+}
